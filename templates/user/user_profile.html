@@ -1,0 +1,102 @@
+{% extends "user/base.html" %}
+
+{% block title %}My Profile{% endblock %}
+
+{% block content %}
+
+<style>
+.profile-card{
+    max-width:500px;
+    margin:40px auto;
+    background:#fff;
+    padding:30px;
+    border-radius:18px;
+    box-shadow:0 8px 24px rgba(0,0,0,0.08);
+}
+
+.profile-card h2{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.form-group{
+    margin-bottom:15px;
+}
+
+label{
+    display:block;
+    margin-bottom:5px;
+    font-weight:bold;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    border:1px solid #ccc;
+    border-radius:8px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    background:#050241;
+    color:white;
+    border:none;
+    border-radius:8px;
+    margin-top:10px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#1d4ed8;
+}
+
+@media(max-width:600px){
+    .profile-card{
+        margin:20px 15px;
+        padding:20px;
+    }
+}
+</style>
+
+<div class="profile-card" style="text-align: center;">
+
+<h2>My Profile 👤</h2>
+
+{% if user and user.profile_image %}
+    <img src="/static/uploads/user_profiles/{{ user.profile_image }}" 
+         style="width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 3px solid #050241; margin-bottom: 15px;">
+{% else %}
+    <img src="/static/default.png" 
+         style="width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 3px solid #050241; margin-bottom: 15px;">
+{% endif %}
+
+<form method="POST" enctype="multipart/form-data" style="text-align: left;">
+
+    <div class="form-group">
+        <label>Name</label>
+        <input type="text" name="name" value="{{ user.name if user else '' }}" required>
+    </div>
+
+    <div class="form-group">
+        <label>Email</label>
+        <input type="email" name="email" value="{{ user.email if user else '' }}" required>
+    </div>
+
+    <div class="form-group">
+        <label>New Password</label>
+        <input type="password" name="password" placeholder="Enter new password">
+    </div>
+
+    <div class="form-group">
+        <label>Profile Image</label>
+        <input type="file" name="profile_image" accept="image/*" style="padding: 5px;">
+    </div>
+
+    <button type="submit">Save Profile</button>
+
+</form>
+
+</div>
+
+{% endblock %}

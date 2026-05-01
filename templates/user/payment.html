@@ -1,0 +1,138 @@
+{% extends "user/base.html" %}
+
+{% block title %}Payment{% endblock %}
+
+{% block content %}
+
+<style>
+    .payment-card{
+        max-width:450px;
+        margin:60px auto;
+        background:#fff;
+        padding:30px;
+        border-radius:18px;
+        box-shadow:0 8px 24px rgba(0,0,0,0.08);
+        text-align:center;
+    }
+
+    .payment-card h2{
+        margin-bottom:15px;
+        color:#111827;
+    }
+
+    .amount{
+        font-size:22px;
+        font-weight:bold;
+        color:#16a34a;
+        margin:20px 0;
+    }
+
+    .pay-btn{
+        padding:12px 20px;
+        background:#050241;
+        color:white;
+        border:none;
+        border-radius:10px;
+        font-weight:bold;
+        cursor:pointer;
+        font-size:16px;
+        width:100%;
+    }
+
+    .pay-btn:hover{
+        background:#1d4ed8;
+    }
+
+    @media(max-width:600px){
+        .payment-card{
+            margin:20px;
+            padding:20px;
+        }
+    }
+</style>
+
+<div class="payment-card">
+
+    <h2>Complete Your Payment</h2>
+
+    <p class="amount">Total Amount: ₹{{ amount }}</p>
+
+    <button id="rzp-button" class="pay-btn">Pay Now</button>
+
+</div>
+
+<!-- Razorpay -->
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+
+<!-- <script>
+var options = {
+    "key": "{{ key_id }}",
+    "amount": "{{ amount * 100 }}",
+    "currency": "INR",
+    "name": "SmartCart",
+    "description": "Order Payment",
+    "order_id": "{{ order_id }}",
+    "handler": function (response)
+   {
+        window.location.href = "/payment-success?payment_id=" 
+                                + response.razorpay_payment_id 
+                                + "&order_id=" + response.razorpay_order_id;
+    }
+};
+
+var rzp = new Razorpay(options);
+
+document.getElementById('rzp-button').onclick = function(e){
+    rzp.open();
+    e.preventDefault();
+}
+</script> -->
+
+
+
+<script>
+var options = {
+    "key": "{{ key_id }}",
+    "amount": "{{ amount * 100 }}",
+    "currency": "INR",
+    "name": "SmartCart",
+    "description": "Order Payment",
+    "order_id": "{{ order_id }}",
+    "handler": function (response){
+        // Build a small form and POST to server for verification
+        var form = document.createElement("form");
+        form.method = "POST";
+        form.action = "/verify-payment";
+
+        var fields = {
+            razorpay_payment_id: response.razorpay_payment_id,
+            razorpay_order_id: response.razorpay_order_id,
+            razorpay_signature: response.razorpay_signature
+        };
+
+        for (var name in fields) {
+            var input = document.createElement("input");
+            input.type = "hidden";
+            input.name = name;
+            input.value = fields[name];
+            form.appendChild(input);
+        }
+
+        document.body.appendChild(form);
+        form.submit();
+    },
+    "prefill": {
+        // optionally prefill user info
+    }
+};
+
+var rzp = new Razorpay(options);
+document.getElementById('rzp-button').onclick = function(e){
+    rzp.open();
+    e.preventDefault();
+}
+</script>
+
+
+{% endblock %}

@@ -1,0 +1,132 @@
+{% extends 'admin/admin_base.html' %}
+{% block title %}Products List{% endblock %}
+{% block extra_css %}
+<style>
+.card-wide {
+    max-width: 1000px;
+}
+
+/* Search Box */
+.search-box {
+    background: #ffffff;
+    padding: 15px;
+    border-radius: 12px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    border: 1px solid var(--glass-border);
+}
+
+.search-box input, .search-box select {
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 10px;
+}
+
+.search-box button {
+    width: auto;
+    padding: 10px 20px;
+    margin-top: 0;
+}
+
+.add-btn {
+    display: inline-block;
+    margin-bottom: 15px;
+    padding: 12px 24px;
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: 0.3s;
+    box-shadow: 0 4px 6px -1px rgba(16, 185, 129, 0.2);
+}
+
+.add-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 8px -1px rgba(16, 185, 129, 0.3);
+}
+
+img.table-img {
+    border-radius: 6px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* Action buttons */
+.action-link {
+    text-decoration: none;
+    font-weight: 500;
+    margin: 0 5px;
+}
+
+.view { color: #007bff; }
+.update { color: #fd7e14; }
+.delete { color: #dc3545; }
+.delete:hover { text-decoration: underline; }
+</style>
+{% endblock %}
+{% block content %}
+<div class="card card-wide">
+    <h2>Product List</h2>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for msg_type, message in messages %}
+        <p class="msg">{{ message }}</p>
+      {% endfor %}
+    {% endwith %}
+
+    <!-- Search + Filter -->
+    <form method="GET" action="/admin/item-list" class="search-box">
+        <input type="text" name="search" placeholder="Search product..." value="{{ search }}" style="flex: 1; min-width: 200px;">
+        <select name="category" style="width: auto;">
+            <option value="">All Categories</option>
+            {% for cat in categories %}
+            <option value="{{ cat.category }}" {% if category == cat.category %}selected{% endif %}>
+                {{ cat.category }}
+            </option>
+            {% endfor %}
+        </select>
+        <button type="submit">Search</button>
+    </form>
+
+    <a class="add-btn" href="/admin/add-item">+ Add New Product</a>
+
+    <!-- Table -->
+    <div style="overflow-x: auto;">
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Image</th>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Actions</th>
+            </tr>
+            {% for product in products %}
+            <tr>
+                <td>{{ product.product_id }}</td>
+                <td>
+                    <img class="table-img" src="/static/uploads/product_images/{{ product.image }}" width="60">
+                </td>
+                <td>{{ product.name }}</td>
+                <td>{{ product.category }}</td>
+                <td>₹{{ product.price }}</td>
+                <td>
+                    <a class="action-link view" href="/admin/view-item/{{ product.product_id }}">View</a>|
+                    <a class="action-link update" href="/admin/update-item/{{ product.product_id }}">Update</a> |
+                    <a class="action-link delete" href="/admin/delete-item/{{ product.product_id }}" onclick="return confirm('Are you sure you want to delete this product?')">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+    <div style="text-align: center;">
+        <a class="back-link" href="/admin-dashboard">← Back To Dashboard</a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends 'admin/admin_base.html' %}
+{% block title %}Product Details{% endblock %}
+{% block content %}
+<div class="card" style="text-align: center;">
+    <h2>Product Details</h2>
+
+    <img src="/static/uploads/product_images/{{ product.image }}" width="200" style="border-radius: 8px; margin-bottom: 15px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);"><br>
+
+    <div style="text-align: left; background: var(--bg-light); padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px solid var(--glass-border);">
+        <p><strong>Name:</strong> {{ product.name }}</p>
+        <p><strong>Description:</strong> {{ product.description }}</p>
+        <p><strong>Category:</strong> {{ product.category }}</p>
+        <p><strong>Price:</strong> ₹{{ product.price }}</p>
+    </div>
+
+    <div style="display: flex; justify-content: center; gap: 15px;">
+        <a class="back-link" href="/admin/item-list">← Back to List</a>
+        <a class="back-link" href="/admin-dashboard">Back to Dashboard</a>
+    </div>
+</div>
+{% endblock %}

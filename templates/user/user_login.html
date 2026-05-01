@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Login</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, sans-serif;
+        }
+
+        body{
+            min-height:100vh;
+            background:linear-gradient(135deg, #dff6ff, #9ddcff);
+        }
+
+        /* Header */
+        .header{
+            width:100%;
+            background:#050241;
+            padding:20px 35px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            box-shadow:0 2px 10px rgba(0,0,0,0.15);
+        }
+
+        .logo{
+            font-size:26px;
+            font-weight:bold;
+            color:white;
+            text-decoration:none;
+            display:flex;
+            align-items:center;
+            gap:8px;
+        }
+
+        .nav-links{
+            display:flex;
+            align-items:center;
+            gap:20px;
+        }
+
+        .nav-links a{
+            text-decoration:none;
+            color:white;
+            font-size:16px;
+            font-weight:600;
+            display:flex;
+            align-items:center;
+            gap:6px;
+            transition:0.3s;
+        }
+
+        .nav-links a:hover{
+            color:#38bdf8;
+        }
+
+        .login-wrapper{
+            min-height:calc(100vh - 150px);
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            padding:30px 15px;
+        }
+
+        .container{
+            background:rgba(255,255,255,0.92);
+            width:430px;
+            padding:38px 35px;
+            border-radius:22px;
+            box-shadow:0 12px 35px rgba(0,0,0,0.18);
+        }
+
+        .brand{
+            text-align:center;
+            margin-bottom:18px;
+        }
+
+        .brand h1{
+            font-size:32px;
+            color:#111827;
+        }
+
+        .brand h1 span{
+            color:#b91c1c;
+        }
+
+        .brand p{
+            margin-top:8px;
+            color:#475569;
+            font-size:15px;
+        }
+
+        h2{
+            text-align:center;
+            margin-bottom:8px;
+            color:#111827;
+            font-size:30px;
+        }
+
+        .subtitle{
+            text-align:center;
+            color:#64748b;
+            margin-bottom:28px;
+            font-size:15px;
+        }
+
+        .flash-msg p {
+            background: #dcfce7;
+            color: #166534;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-size: 14px;
+            text-align: center;
+            border: 1px solid rgba(34, 197, 94, 0.2);
+        }
+
+        .flash-msg p.danger {
+            background: #fee2e2;
+            color: #991b1b;
+            border-color: rgba(239, 68, 68, 0.2);
+        }
+
+        label{
+            font-weight:bold;
+            color:#1e293b;
+            font-size:14px;
+        }
+
+        .input-box{
+            margin-top:8px;
+            margin-bottom:20px;
+            position:relative;
+        }
+
+        .input-box span{
+            position:absolute;
+            top:50%;
+            left:14px;
+            transform:translateY(-50%);
+            font-size:17px;
+        }
+
+        input{
+            width:100%;
+            padding:14px 14px 14px 45px;
+            border:1px solid #cbd5e1;
+            border-radius:12px;
+            outline:none;
+            font-size:15px;
+            transition:0.3s;
+            background:white;
+        }
+
+        input:focus{
+            border-color:#2563eb;
+            box-shadow:0 0 0 3px rgba(37,99,235,0.15);
+        }
+
+        .forgot{
+            text-align:right;
+            margin-top:-10px;
+            margin-bottom:20px;
+        }
+
+        .forgot a{
+            text-decoration:none;
+            color:#2563eb;
+            font-size:14px;
+            font-weight:bold;
+        }
+
+        button{
+            width:100%;
+            padding:14px;
+            border:none;
+            border-radius:12px;
+            background:linear-gradient(135deg, #0ea5e9, #1d4ed8);
+            color:#fff;
+            font-size:16px;
+            font-weight:bold;
+            cursor:pointer;
+            transition:0.3s;
+        }
+
+        button:hover{
+            transform:translateY(-2px);
+            box-shadow:0 8px 18px rgba(37,99,235,0.35);
+        }
+
+        .or{
+            text-align:center;
+            color:#94a3b8;
+            margin:20px 0 12px;
+        }
+
+        .links{
+            text-align:center;
+            font-size:15px;
+            color:#64748b;
+        }
+
+        .links a{
+            text-decoration:none;
+            color:#2563eb;
+            font-weight:bold;
+        }
+
+        .links a:hover,
+        .forgot a:hover{
+            text-decoration:underline;
+        }
+
+        .footer{
+            background:#050241;
+            color:white;
+            text-align:center;
+            padding:18px;
+            font-size:14px;
+        }
+
+        @media(max-width:600px){
+            .header{
+                padding:15px 18px;
+            }
+
+            .logo{
+                font-size:21px;
+            }
+
+            .nav-links{
+                gap:12px;
+            }
+
+            .nav-links a{
+                font-size:14px;
+            }
+
+            .container{
+                width:100%;
+                padding:30px 22px;
+            }
+
+            .brand h1{
+                font-size:28px;
+            }
+
+            h2{
+                font-size:26px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+    <a href="/" class="logo">🛒 SmartCart</a>
+
+    <nav class="nav-links">
+        <a href="/">🏠 Home</a>
+        <a href="/about">ℹ️ About</a>
+        <a href="/contact">📞 Contact</a>
+        <a href="/user-register">👤 Register</a>
+    </nav>
+</header>
+
+<div class="login-wrapper">
+    <div class="container">
+
+        <div class="brand">
+            <h1>🛒 Smart<span>Cart</span></h1>
+            <p>Your shopping journey continues here</p>
+        </div>
+
+        <h2>Welcome Back</h2>
+        <p class="subtitle">Sign in to continue your SmartCart experience</p>
+
+        <div class="flash-msg" id="flashBox">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% for category, message in messages %}
+            <p class="{{ category }}">{{ message }}</p>
+          {% endfor %}
+        {% endwith %}
+        </div>
+
+        <form method="POST" action="/user-login">
+
+            <label>Email Address *</label>
+            <div class="input-box">
+                <span>✉️</span>
+                <input type="email" name="email" placeholder="Enter your email" required>
+            </div>
+
+            <label>Password *</label>
+            <div class="input-box">
+                <span>🔒</span>
+                <input type="password" name="password" placeholder="Enter your password" required>
+            </div>
+
+            <div class="forgot">
+                <a href="/user/forgot-password">Forgot Password?</a>
+            </div>
+
+            <button type="submit">Login to SmartCart</button>
+        </form>
+
+        <div class="or">or</div>
+
+        <div class="links">
+            New to SmartCart?
+            <a href="/user-register">Create Account</a>
+        </div>
+
+    </div>
+</div>
+
+<footer class="footer">
+    © 2026 SmartCart| Vandana Salla |  All Rights Reserved.
+</footer>
+
+<script>
+    setTimeout(function(){
+        let flashBox = document.getElementById("flashBox");
+        if(flashBox){
+            flashBox.style.display = "none";
+        }
+    }, 3000);
+</script>
+
+</body>
+</html>

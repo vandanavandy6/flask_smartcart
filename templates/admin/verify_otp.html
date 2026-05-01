@@ -1,0 +1,25 @@
+{% extends 'admin/admin_auth_base.html' %}
+{% block title %}Verify Registration OTP{% endblock %}
+{% block content %}
+<div class="auth-card">
+    <h2>Verify OTP</h2>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <p class="msg {% if category == 'success' %}msg-success{% endif %}">{{ message }}</p>
+      {% endfor %}
+    {% endwith %}
+
+    <form method="POST" action="/verify-otp">
+        <div class="form-group">
+            <label>Enter OTP</label>
+            <input type="text" name="otp" required placeholder="Enter 6-digit OTP">
+        </div>
+        <div class="form-group">
+            <label>Create Password</label>
+            <input type="password" name="password" required placeholder="Create a strong password">
+        </div>
+        <button type="submit">Verify & Register</button>
+    </form>
+</div>
+{% endblock %}

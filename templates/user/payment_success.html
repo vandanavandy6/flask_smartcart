@@ -1,0 +1,78 @@
+{% extends "user/base.html" %}
+
+{% block title %}Payment Successful{% endblock %}
+
+{% block content %}
+
+<style>
+    .success-card{
+        max-width:500px;
+        margin:50px auto;
+        background:#fff;
+        padding:30px;
+        border-radius:18px;
+        box-shadow:0 8px 24px rgba(0,0,0,0.08);
+        text-align:center;
+    }
+
+    .success-icon{
+        font-size:50px;
+        color:#16a34a;
+        margin-bottom:15px;
+    }
+
+    h2{
+        color:#16a34a;
+        margin-bottom:15px;
+    }
+
+    .details{
+        margin:20px 0;
+        text-align:left;
+    }
+
+    .details p{
+        margin:10px 0;
+        color:#374151;
+        font-size:15px;
+    }
+
+    .btn{
+        display:inline-block;
+        margin-top:20px;
+        padding:12px 20px;
+        background:#050241;
+        color:white;
+        text-decoration:none;
+        border-radius:10px;
+        font-weight:bold;
+    }
+
+    .btn:hover{
+        background:#1d4ed8;
+    }
+
+    @media(max-width:600px){
+        .success-card{
+            margin:20px;
+            padding:20px;
+        }
+    }
+</style>
+
+<div class="success-card">
+
+    <div class="success-icon">✅</div>
+
+    <h2>Payment Successful!</h2>
+
+    <div class="details">
+        <p><strong>Payment ID:</strong> {{ payment_id }}</p>
+        <p><strong>Order ID:</strong> {{ order_id }}</p>
+    </div>
+
+    <a href="/user/products" class="btn">Continue Shopping</a>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About SmartCart</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, sans-serif;
+        }
+
+        body{
+            min-height:100vh;
+            background:linear-gradient(135deg, #dff6ff, #9ddcff);
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header */
+        .header{
+            width:100%;
+            background:#050241;
+            padding:20px 35px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            box-shadow:0 2px 10px rgba(0,0,0,0.15);
+        }
+
+        .logo{
+            font-size:26px;
+            font-weight:bold;
+            color:white;
+            text-decoration:none;
+            display:flex;
+            align-items:center;
+            gap:8px;
+        }
+
+        .nav-links{
+            display:flex;
+            align-items:center;
+            gap:20px;
+        }
+
+        .nav-links a{
+            text-decoration:none;
+            color:white;
+            font-size:16px;
+            font-weight:600;
+            display:flex;
+            align-items:center;
+            gap:6px;
+            transition:0.3s;
+        }
+
+        .nav-links a:hover{
+            color:#38bdf8;
+        }
+
+        /* Main Content */
+        .wrapper {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 15px;
+        }
+
+        .container {
+            background: rgba(255,255,255,0.92);
+            width: 800px;
+            max-width: 100%;
+            padding: 40px;
+            border-radius: 22px;
+            box-shadow: 0 12px 35px rgba(0,0,0,0.18);
+        }
+
+        .container h1 {
+            color: #111827;
+            font-size: 32px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .container h1 span {
+            color: #b91c1c;
+        }
+
+        .container p {
+            color: #475569;
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .container h3 {
+            color: #050241;
+            margin-top: 25px;
+            margin-bottom: 10px;
+        }
+
+        .footer{
+            background:#050241;
+            color:white;
+            text-align:center;
+            padding:18px;
+            font-size:14px;
+            margin-top: auto;
+        }
+
+        @media(max-width:600px){
+            .header{
+                flex-direction: column;
+                gap: 15px;
+                padding:15px 18px;
+            }
+            .nav-links{
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .container {
+                padding: 25px 20px;
+            }
+            .container h1 {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <a href="/" class="logo">🛒 SmartCart</a>
+
+    <nav class="nav-links">
+        <a href="/">🏠 Home</a>
+        <a href="/about">ℹ️ About</a>
+        <a href="/contact">📞 Contact</a>
+        <a href="/user-register">👤 Register</a>
+    </nav>
+</header>
+
+<div class="wrapper">
+    <div class="container">
+        <h1>About 🛒 Smart<span>Cart</span></h1>
+        
+        <p>Welcome to <strong>SmartCart</strong>, your ultimate destination for seamless online shopping. We are dedicated to providing a user-friendly, secure, and intuitive shopping experience tailored to your needs.</p>
+        
+        <h3>Our Mission</h3>
+        <p>Our mission is to revolutionize the way you shop online. By combining cutting-edge technology with an expansive catalog of high-quality products, we strive to bring convenience and reliability directly to your doorstep.</p>
+
+        <h3>Why Choose Us?</h3>
+        <p>At SmartCart, we believe in putting the customer first. Our platform features an easy-to-navigate interface, secure payment gateways, and a responsive design that ensures you can shop comfortably from any device—whether you're on your desktop, tablet, or mobile phone.</p>
+
+        <p>Thank you for choosing SmartCart. We look forward to serving you!</p>
+    </div>
+</div>
+
+<footer class="footer">
+    © 2026 SmartCart | Vandana Salla | All Rights Reserved.
+</footer>
+
+</body>
+</html>

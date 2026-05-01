@@ -1,0 +1,188 @@
+{% extends "user/base.html" %}
+
+{% block title %}Order Success{% endblock %}
+
+{% block content %}
+
+<style>
+    .success-container{
+        max-width:850px;
+        margin:30px auto;
+        background:#fff;
+        padding:30px;
+        border-radius:18px;
+        box-shadow:0 8px 24px rgba(0,0,0,0.08);
+    }
+
+    .success-header{
+        text-align:center;
+        margin-bottom:25px;
+    }
+
+    .success-header h2{
+        color:#16a34a;
+        font-size:28px;
+        margin-bottom:8px;
+    }
+
+    .success-header p{
+        color:#374151;
+    }
+
+    .section{
+        background:#f9fafb;
+        border:1px solid #e5e7eb;
+        border-radius:14px;
+        padding:18px;
+        margin-bottom:20px;
+    }
+
+    .section h3{
+        margin-bottom:12px;
+        color:#050241;
+    }
+
+    .details-grid{
+        display:grid;
+        grid-template-columns:1fr 1fr;
+        gap:10px 20px;
+    }
+
+    .details-grid p{
+        color:#374151;
+    }
+
+    .address p{
+        margin:6px 0;
+        color:#374151;
+    }
+
+    table{
+        width:100%;
+        border-collapse:collapse;
+        margin-top:10px;
+    }
+
+    th{
+        background:#050241;
+        color:white;
+        padding:12px;
+    }
+
+    td{
+        padding:12px;
+        text-align:center;
+        border-bottom:1px solid #e5e7eb;
+    }
+
+    .amount{
+        text-align:right;
+        font-size:20px;
+        font-weight:bold;
+        color:#16a34a;
+        margin-top:15px;
+    }
+
+    .btn-group{
+        display:flex;
+        justify-content:center;
+        gap:15px;
+        flex-wrap:wrap;
+        margin-top:25px;
+    }
+
+    .btn{
+        padding:12px 18px;
+        background:#050241;
+        color:white;
+        border-radius:10px;
+        text-decoration:none;
+        font-weight:bold;
+    }
+
+    .btn:hover{
+        background:#1d4ed8;
+    }
+
+    .invoice-btn{
+        background:#16a34a;
+    }
+
+    .invoice-btn:hover{
+        background:#15803d;
+    }
+
+    @media(max-width:600px){
+        .details-grid{
+            grid-template-columns:1fr;
+        }
+    }
+</style>
+
+<div class="success-container">
+
+    <div class="success-header">
+        <h2>🎉 Your Order is Confirmed!</h2>
+        <p>Thank you for shopping with <b>SmartCart</b></p>
+    </div>
+
+    <div class="section">
+        <h3>Order Details</h3>
+        <div class="details-grid">
+            <p><b>Order ID:</b> {{ order.order_id }}</p>
+            <p><b>Payment ID:</b> {{ order.razorpay_payment_id }}</p>
+            <p><b>Amount Paid:</b> ₹{{ order.amount }}</p>
+            <p><b>Date:</b> {{ order.created_at }}</p>
+        </div>
+    </div>
+
+    <div class="section address">
+        <h3>Delivery Address</h3>
+
+        {% if address %}
+            <p><b>House No:</b> {{ address.House_no }}</p>
+            <p><b>Area:</b> {{ address.area }}</p>
+            <p><b>City:</b> {{ address.city }}</p>
+            <p><b>State:</b> {{ address.state }}</p>
+            <p><b>Pincode:</b> {{ address.pincode }}</p>
+            <p><b>Phone:</b> {{ address.phone }}</p>
+        {% else %}
+            <p>No address found</p>
+        {% endif %}
+    </div>
+
+    <div class="section">
+        <h3>Order Summary</h3>
+
+        <table>
+            <tr>
+                <th>Product</th>
+                <th>Qty</th>
+                <th>Price (₹)</th>
+            </tr>
+
+            {% for it in items %}
+            <tr>
+                <td>{{ it.product_name }}</td>
+                <td>{{ it.quantity }}</td>
+                <td>{{ it.price }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        <div class="amount">
+            Total Paid: ₹{{ order.amount }}
+        </div>
+    </div>
+
+    <div class="btn-group">
+        <a href="/user/products" class="btn">Continue Shopping</a>
+        <a href="/user/my-orders" class="btn">View Orders</a>
+        <a href="/user/download-invoice/{{ order.order_id }}" class="btn invoice-btn">
+            Download Invoice
+        </a>
+    </div>
+
+</div>
+
+{% endblock %}

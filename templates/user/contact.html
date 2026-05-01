@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - SmartCart</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, sans-serif;
+        }
+
+        body{
+            min-height:100vh;
+            background:linear-gradient(135deg, #dff6ff, #9ddcff);
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header */
+        .header{
+            width:100%;
+            background:#050241;
+            padding:20px 35px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            box-shadow:0 2px 10px rgba(0,0,0,0.15);
+        }
+
+        .logo{
+            font-size:26px;
+            font-weight:bold;
+            color:white;
+            text-decoration:none;
+            display:flex;
+            align-items:center;
+            gap:8px;
+        }
+
+        .nav-links{
+            display:flex;
+            align-items:center;
+            gap:20px;
+        }
+
+        .nav-links a{
+            text-decoration:none;
+            color:white;
+            font-size:16px;
+            font-weight:600;
+            display:flex;
+            align-items:center;
+            gap:6px;
+            transition:0.3s;
+        }
+
+        .nav-links a:hover{
+            color:#38bdf8;
+        }
+
+        /* Main Content */
+        .wrapper {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 15px;
+        }
+
+        .container {
+            background: rgba(255,255,255,0.92);
+            width: 500px;
+            max-width: 100%;
+            padding: 40px 35px;
+            border-radius: 22px;
+            box-shadow: 0 12px 35px rgba(0,0,0,0.18);
+        }
+
+        .container h2 {
+            color: #111827;
+            font-size: 30px;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 25px;
+            font-size: 15px;
+        }
+
+        .flash-msg p {
+            background: #dcfce7;
+            color: #166534;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-size: 14px;
+            text-align: center;
+            border: 1px solid rgba(34, 197, 94, 0.2);
+        }
+
+        .flash-msg p.danger {
+            background: #fee2e2;
+            color: #991b1b;
+            border-color: rgba(239, 68, 68, 0.2);
+        }
+
+        label {
+            font-weight: bold;
+            color: #1e293b;
+            font-size: 14px;
+        }
+
+        .input-box {
+            margin-top: 8px;
+            margin-bottom: 20px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            outline: none;
+            font-size: 15px;
+            transition: 0.3s;
+            background: white;
+            resize: none;
+        }
+
+        input:focus, textarea:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37,99,235,0.15);
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #0ea5e9, #1d4ed8);
+            color: #fff;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(37,99,235,0.35);
+        }
+
+        .footer{
+            background:#050241;
+            color:white;
+            text-align:center;
+            padding:18px;
+            font-size:14px;
+            margin-top: auto;
+        }
+
+        @media(max-width:600px){
+            .header{
+                flex-direction: column;
+                gap: 15px;
+                padding:15px 18px;
+            }
+            .nav-links{
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .container {
+                padding: 30px 22px;
+            }
+            .container h2 {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <a href="/" class="logo">🛒 SmartCart</a>
+
+    <nav class="nav-links">
+        <a href="/">🏠 Home</a>
+        <a href="/about">ℹ️ About</a>
+        <a href="/contact">📞 Contact</a>
+        <a href="/user-register">👤 Register</a>
+    </nav>
+</header>
+
+<div class="wrapper">
+    <div class="container">
+        <h2>Contact Us</h2>
+        <p class="subtitle">Have questions? We'd love to hear from you.</p>
+
+        <div class="flash-msg">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% for category, message in messages %}
+            <p class="{{ category }}">{{ message }}</p>
+          {% endfor %}
+        {% endwith %}
+        </div>
+
+        <form method="POST" action="/contact">
+            
+            <label>Name</label>
+            <div class="input-box">
+                <input type="text" name="name" placeholder="Enter your full name" required>
+            </div>
+
+            <label>Phone No.</label>
+            <div class="input-box">
+                <input type="tel" name="phone" placeholder="Enter your phone number" required>
+            </div>
+
+            <label>Email Address</label>
+            <div class="input-box">
+                <input type="email" name="email" placeholder="Enter your email address" required>
+            </div>
+
+            <label>Message</label>
+            <div class="input-box">
+                <textarea name="message" rows="5" placeholder="How can we help you?" required></textarea>
+            </div>
+
+            <button type="submit">Send Message</button>
+        </form>
+
+    </div>
+</div>
+
+<footer class="footer">
+    © 2026 SmartCart | Vandana Salla | All Rights Reserved.
+</footer>
+
+<script>
+    setTimeout(function(){
+        let flashBoxes = document.querySelectorAll(".flash-msg p");
+        flashBoxes.forEach(function(box) {
+            box.style.display = "none";
+        });
+    }, 3000);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,177 @@
+{% extends "user/base.html" %}
+
+{% block title %}Address{% endblock %}
+
+{% block content %}
+
+<style>
+    .address-wrapper{
+        display:flex;
+        justify-content:center;
+        align-items:stretch;
+        gap:30px;
+        margin:40px auto;
+        flex-wrap:wrap;
+    }
+
+    .form-card,
+    .saved-card{
+        width:400px;
+        min-height:500px;
+        background:#fff;
+        padding:25px;
+        border-radius:18px;
+        box-shadow:0 8px 24px rgba(0,0,0,0.08);
+    }
+
+    h2, h3{
+        margin-bottom:20px;
+        color:#111827;
+    }
+
+    .form-group{
+        margin-bottom:15px;
+    }
+
+    label{
+        display:block;
+        margin-bottom:6px;
+        color:#374151;
+        font-weight:600;
+    }
+
+    input{
+        width:100%;
+        padding:12px;
+        border:1px solid #d1d5db;
+        border-radius:10px;
+        font-size:15px;
+        outline:none;
+    }
+
+    input:focus{
+        border-color:#2563eb;
+    }
+
+    button{
+        width:100%;
+        padding:13px;
+        background:#16a34a;
+        color:#fff;
+        border:none;
+        border-radius:10px;
+        font-size:16px;
+        font-weight:bold;
+        cursor:pointer;
+    }
+
+    button:hover{
+        background:#15803d;
+    }
+
+    .saved-card p{
+        margin:10px 0;
+        color:#374151;
+        font-size:16px;
+    }
+
+    .edit-btn,
+    .proceed-btn{
+        display:block;
+        text-align:center;
+        padding:12px;
+        margin-top:12px;
+        border-radius:10px;
+        text-decoration:none;
+        color:white;
+        font-weight:bold;
+    }
+
+    .edit-btn{
+        background:#2563eb;
+    }
+
+    .edit-btn:hover{
+        background:#1d4ed8;
+    }
+
+    .proceed-btn{
+        background:#16a34a;
+    }
+
+    .proceed-btn:hover{
+        background:#15803d;
+    }
+
+    @media(max-width:900px){
+        .form-card,
+        .saved-card{
+            width:100%;
+            min-height:auto;
+        }
+
+        .address-wrapper{
+            margin:20px auto;
+        }
+    }
+</style>
+
+<div class="address-wrapper">
+
+    <div class="form-card">
+        <h2>Delivery Address</h2>
+
+        <form action="/user/address/{{ product_id }}" method="POST">
+
+            <div class="form-group">
+                <label>Phone</label>
+                <input type="text" name="phone" required>
+            </div>
+
+            <div class="form-group">
+                <label>House No.</label>
+                <input type="text" name="House_No">
+            </div>
+
+            <div class="form-group">
+                <label>Area, Street</label>
+                <input type="text" name="area" required>
+            </div>
+
+            <div class="form-group">
+                <label>City *</label>
+                <input type="text" name="city" required>
+            </div>
+
+            <div class="form-group">
+                <label>State *</label>
+                <input type="text" name="state" required>
+            </div>
+
+            <div class="form-group">
+                <label>Pincode *</label>
+                <input type="text" name="pincode" required>
+            </div>
+
+            <button type="submit">Save Address</button>
+
+        </form>
+    </div>
+
+    {% if address %}
+    <div class="saved-card">
+        <h3>Saved Address</h3>
+
+        <p>{{ address.House_No }}</p>
+        <p>{{ address.area }}</p>
+        <p>{{ address.city }}, {{ address.state }} - {{ address.pincode }}</p>
+        <p><b>Phone:</b> {{ address.phone }}</p>
+
+        <a href="/user/address/{{ product_id }}?edit=1" class="edit-btn">Edit Address ✏️</a>
+        <a href="/user/place-order/{{ product_id }}" class="proceed-btn">Proceed with Saved Address</a>
+    </div>
+    {% endif %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,99 @@
+{% extends "user/base.html" %}
+
+{% block title %}Reset Password{% endblock %}
+
+{% block content %}
+
+<style>
+    .reset-box{
+        max-width:420px;
+        margin:50px auto;
+        background:#fff;
+        padding:30px;
+        border-radius:18px;
+        box-shadow:0 8px 24px rgba(0,0,0,0.08);
+    }
+
+    .reset-box h2{
+        text-align:center;
+        margin-bottom:10px;
+        color:#050241;
+    }
+
+    .reset-box p{
+        text-align:center;
+        color:#6b7280;
+        margin-bottom:20px;
+    }
+
+    .reset-box label{
+        display:block;
+        margin-top:12px;
+        margin-bottom:6px;
+        font-weight:bold;
+        color:#374151;
+    }
+
+    .reset-box input{
+        width:100%;
+        padding:12px;
+        border:1px solid #d1d5db;
+        border-radius:10px;
+        outline:none;
+    }
+
+    .reset-box input:focus{
+        border-color:#050241;
+    }
+
+    .reset-box button{
+        width:100%;
+        margin-top:22px;
+        padding:12px;
+        background:#050241;
+        color:white;
+        border:none;
+        border-radius:10px;
+        font-size:16px;
+        font-weight:bold;
+        cursor:pointer;
+    }
+
+    .reset-box button:hover{
+        background:#1d4ed8;
+    }
+
+    .flash-msg{
+        text-align:center;
+        color:#dc2626;
+        font-weight:bold;
+        margin-bottom:12px;
+    }
+</style>
+
+<div class="reset-box">
+
+    <h2>Reset Password</h2>
+    <p>Create your new password.</p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <p class="flash-msg">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <form method="POST">
+
+        <label>New Password:</label>
+        <input type="password" name="new_password" placeholder="Enter new password" required>
+
+        <label>Confirm Password:</label>
+        <input type="password" name="confirm_password" placeholder="Confirm password" required>
+
+        <button type="submit">Update Password</button>
+
+    </form>
+
+</div>
+
+{% endblock %}

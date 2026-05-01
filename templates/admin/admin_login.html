@@ -1,0 +1,31 @@
+{% extends 'admin/admin_auth_base.html' %}
+{% block title %}Admin Login{% endblock %}
+{% block content %}
+<div class="auth-card">
+    <h2>Admin Login</h2>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <p class="msg {% if category == 'success' %}msg-success{% endif %}">{{ message }}</p>
+      {% endfor %}
+    {% endwith %}
+
+    <form method="POST" action="/admin-login">
+        <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" name="email" required placeholder="Enter your email">
+        </div>
+        <div class="form-group">
+            <label>Password</label>
+            <input type="password" name="password" required placeholder="Enter your password">
+        </div>
+        <button type="submit">Sign In</button>
+    </form>
+
+    <div class="links">
+        <a href="/admin/forgot-password">Forgot Password?</a>
+        <span style="color: #64748b;">|</span>
+        <a href="/admin-signup">Create Account</a>
+    </div>
+</div>
+{% endblock %}

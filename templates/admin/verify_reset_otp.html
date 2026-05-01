@@ -1,0 +1,25 @@
+{% extends 'admin/admin_auth_base.html' %}
+{% block title %}Verify Reset OTP{% endblock %}
+{% block content %}
+<div class="auth-card">
+    <h2>Verify OTP</h2>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <p class="msg {% if category == 'success' %}msg-success{% endif %}">{{ message }}</p>
+      {% endfor %}
+    {% endwith %}
+
+    <form method="POST" action="/admin/verify-reset-otp">
+        <div class="form-group">
+            <label>Enter OTP</label>
+            <input type="text" name="otp" required placeholder="Enter 6-digit OTP">
+        </div>
+        <div class="form-group">
+            <label>New Password</label>
+            <input type="password" name="password" required placeholder="Enter new password">
+        </div>
+        <button type="submit">Verify & Reset</button>
+    </form>
+</div>
+{% endblock %}

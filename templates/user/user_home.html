@@ -1,0 +1,64 @@
+{% extends "user/base.html" %}
+
+{% block title %}User Dashboard{% endblock %}
+
+{% block content %}
+
+<style>
+    .container{
+        margin:20px auto;
+        width:100%;
+        max-width:430px;
+        background:cyan;
+        padding:25px;
+        border-radius:16px;
+        box-shadow:0 8px 20px rgba(0,0,0,0.08);
+        text-align:center;
+        box-sizing:border-box;
+    }
+
+    h2{
+        color:#111827;
+        font-size:28px;
+    }
+
+    .dashboard-img{
+        display:block;
+        margin:20px auto;
+        width:100%;
+        max-width:800px;
+        height:auto;
+        max-height:500px;
+        object-fit:cover;
+        border-radius:16px;
+    }
+
+
+    .flash-message{
+    max-width:500px;
+    margin:15px auto;
+    padding:12px 18px;
+    border-radius:10px;
+    text-align:center;
+    font-weight:bold;
+}
+
+.flash-message.success{
+    background:#dcfce7;
+    color:#166534;
+}
+
+.flash-message.danger{
+    background:#fee2e2;
+    color:#991b1b;
+}
+</style>
+
+<div class="container">
+    <h2>Welcome, {{ user_name }}!</h2>
+</div>
+
+<img src="https://img.freepik.com/premium-vector/online-shopping-banner-ecommerce-sale-ad-digital-store-promotion-online-shopping-offer_1377942-481.jpg?semt=ais_hybrid&w=740&q=80"
+     class="dashboard-img">
+
+{% endblock %}

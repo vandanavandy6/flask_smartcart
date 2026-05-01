@@ -1,0 +1,18 @@
+{% extends 'admin/admin_base.html' %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<div class="card">
+    <!-- Flash messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <p class="msg">{{ message }}</p>
+      {% endfor %}
+    {% endwith %}
+
+    <div class="welcome" style="font-size: 22px; margin-bottom: 15px; text-align: center; font-weight: 600;">
+        Welcome, {{ admin_name }}
+    </div>
+
+    <p style="text-align: center; color: var(--text-muted);">This is your admin control panel.</p>
+</div>
+{% endblock %}

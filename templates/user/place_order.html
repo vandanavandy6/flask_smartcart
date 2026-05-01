@@ -1,0 +1,172 @@
+{% extends "user/base.html" %}
+
+{% block title %}Place Order{% endblock %}
+
+{% block content %}
+
+<style>
+    .order-card{
+        max-width:520px;
+        background:#fff;
+        padding:25px;
+        border-radius:18px;
+        box-shadow:0 8px 24px rgba(0,0,0,0.08);
+        margin:40px auto;
+    }
+
+    .order-card h2{
+        margin-bottom:15px;
+        color:#111827;
+        font-size:26px;
+    }
+
+    .address{
+        border:1px solid #e5e7eb;
+        padding:15px;
+        border-radius:12px;
+        margin-bottom:25px;
+        background:#f9fafb;
+    }
+
+    .address p{
+        margin:7px 0;
+        color:#374151;
+    }
+
+    .product{
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        gap:15px;
+        margin:18px 0;
+        padding:15px;
+        border-radius:12px;
+        background:#f9fafb;
+    }
+
+    .product img{
+        width:80px;
+        height:80px;
+        object-fit:contain;
+        border-radius:10px;
+        background:white;
+        padding:6px;
+    }
+
+    .product-info{
+        flex:1;
+        text-align:left;
+    }
+
+    .product-info p{
+        margin:6px 0;
+        color:#374151;
+    }
+
+    .product-price{
+        font-weight:bold;
+        color:#16a34a;
+        white-space:nowrap;
+    }
+
+    .total{
+        font-size:20px;
+        font-weight:bold;
+        margin:20px 0;
+        color:#111827;
+        text-align:right;
+    }
+
+    .pay{
+        background:#16a34a;
+        color:#fff;
+        padding:13px;
+        border:none;
+        border-radius:10px;
+        width:100%;
+        cursor:pointer;
+        font-size:16px;
+        font-weight:bold;
+    }
+
+    .pay:hover{
+        background:#15803d;
+    }
+
+    @media(max-width:600px){
+        .order-card{
+            margin:20px auto;
+            padding:20px;
+        }
+
+        .product{
+            flex-direction:column;
+            text-align:center;
+        }
+
+        .product-info{
+            text-align:center;
+        }
+
+        .total{
+            text-align:center;
+        }
+    }
+</style>
+
+<div class="order-card">
+
+    <h2>Delivery Address</h2>
+
+    {% if address %}
+        <div class="address">
+            <p>{{ address.flat }}</p>
+            <p>{{ address.area }}</p>
+            <p>{{ address.city }}, {{ address.state }} - {{ address.pincode }}</p>
+            <p><b>Phone:</b> {{ address.phone }}</p>
+        </div>
+    {% else %}
+        <div class="address">
+            <p>No address found.</p>
+        </div>
+    {% endif %}
+
+    <h2>Place Your Order</h2>
+
+    {% if products %}
+        {% for product in products %}
+            <div class="product">
+                <img src="{{ url_for('static', filename='uploads/product_images/' ~ product.image) }}"
+                     alt="{{ product.name }}">
+
+                <div class="product-info">
+                    <p><b>{{ product.name }}</b></p>
+                    <p>Qty: 1</p>
+                </div>
+
+                <p class="product-price">₹{{ product.price }}</p>
+            </div>
+        {% endfor %}
+
+        <hr>
+
+        <div class="total">
+            Total Bill: ₹{{ total_amount }}
+        </div>
+
+        <form action="/user/pay" method="POST">
+            <input type="hidden" name="amount" value="{{ total_amount }}">
+
+            {% for product in products %}
+                <input type="hidden" name="product_ids" value="{{ product.product_id }}">
+            {% endfor %}
+
+            <button type="submit" class="pay">Pay Now</button>
+        </form>
+    {% else %}
+        <p>No products selected.</p>
+    {% endif %}
+
+</div>
+
+{% endblock %}
